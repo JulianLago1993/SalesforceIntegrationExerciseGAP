@@ -52,7 +52,22 @@ Each event goes through these checks in order:
 Unexpected failures return 500, so Orders retries the event.
 
 ## What is persisted, and why
+
+
 ## Setup and deployment
+
+### Deploy
+```bash
+sf project deploy start --source-dir force-app
+```
+
+### Assign permissions
+```bash
+sf org assign permset --name Orders_CX_User --name Orders_Admin
+```
+- `Orders_CX_User`: read-only access to accounts and orders.
+- `Orders_Admin`: access to the event log for troubleshooting.
+
 ### Post-deploy: public Site
 1. In Setup, open **Sites** and register your Site domain if asked.
 2. Create a Site labeled `Orders Webhook` and activate it.
