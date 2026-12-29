@@ -55,6 +55,8 @@ Unexpected failures return 500, so Orders retries the event.
 
 
 ## Setup and deployment
+Create an `Orders Config` custom metadata record named `Default`, and
+set `Shared Secret` to the value from the spec.
 
 ### Deploy
 ```bash
@@ -75,7 +77,16 @@ sf org assign permset --name Orders_CX_User --name Orders_Admin
    `OrderEventsResource`.
 
 Endpoint: `https://<your-site-domain>/services/apexrest/orders/events`
+
 ## Simulating events
+1. Import the collection from the `postman/` folder into Postman.
+2. Set the `baseUrl` collection variable to your Site URL.
+3. Send the signed request: expected response is `200`.
+4. Send `bad signature`: expected response is `401`.
+
+Signed requests calculate `Orders-Signature` in a pre-request script,
+using the fixture secret from the spec.
+
 ## Questions I would have asked
 
 - **Do incoming orders need to follow Salesforce's standard Order lifecycle, with its validations?**
