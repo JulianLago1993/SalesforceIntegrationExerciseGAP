@@ -88,6 +88,18 @@ Endpoint: `https://<your-site-domain>/services/apexrest/orders/events`
 Signed requests calculate `Orders-Signature` in a pre-request script,
 using the fixture secret from the spec.
 
+### Resetting test data
+Processed events are skipped if sent again. To replay the sequence from
+a clean state, run:
+
+```bash
+sf apex run --file scripts/apex/resetRecords.apex
+```
+
+This deletes all `Order_Event__c` and `Order__c` records, and the Accounts
+created from Orders (those with an `Orders_Id__c`). Use it only in a
+development org.
+
 ## Questions I would have asked
 
 - **Do incoming orders need to follow Salesforce's standard Order lifecycle, with its validations?**

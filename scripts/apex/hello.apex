@@ -5,6 +5,7 @@
 // You can also execute the entire file by running the command:
 //     SFDX: Execute Anonymous Apex with Editor Contents
 
-string tempvar = 'Enter_your_name_here';
-System.debug('Hello World!');
-System.debug('My name is ' + tempvar);
+System.debug('RESULT ' + OrdersSignatureVerifier.isValid(
+    Blob.valueOf('{"type":"order.sent","orderId":"ord_77d1e9"}'),
+    'e9f841c75a7b02fedc3cf9a4aee117ffd9b7e795f935e8c92667c2f3a8be6507'
+));
