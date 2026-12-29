@@ -74,15 +74,16 @@ sf org assign permset --name Orders_CX_User --name Orders_Admin
 1. In Setup, open **Sites** and register your Site domain if asked.
 2. Create a Site labeled `Orders Webhook` and activate it.
 3. In **Public Access Settings → Apex Class Access**, add
-   `OrderEventsResource`.
+   `OrdersEventsResource`.
 
 Endpoint: `https://<your-site-domain>/services/apexrest/orders/events`
 
 ## Simulating events
 1. Import the collection from the `postman/` folder into Postman.
 2. Set the `baseUrl` collection variable to your Site URL.
-3. Send the signed request: expected response is `200`.
-4. Send `bad signature`: expected response is `401`.
+3. Send `1 - valid event (200)` : expected response is `200`.
+4. Send `2 - invalid signature (401)` : expected response is `401`.
+5. Send `3 - empty body (400)`: expected response is `400`.
 
 Signed requests calculate `Orders-Signature` in a pre-request script,
 using the fixture secret from the spec.
