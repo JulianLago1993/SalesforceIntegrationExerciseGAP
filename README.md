@@ -39,6 +39,17 @@ Avoids standard Order's activation rules. Tradeoff: no standard Order features.
 **Event log with a unique event ID.** 
 Handles redelivery and helps troubleshooting. Tradeoff: it grows and needs purging.
 
+**Events own the status; callouts add details.** The job ignores the
+  status returned by the API. Tradeoff: a missed event leaves the status
+  stale until the next one.
+
+**Details are fetched in a Queueable.** Orders gets a fast response.
+  Rate limits and server errors are retried up to 3 attempts. Tradeoff:
+  other failures are only logged to debug logs.
+
+**Order lines are not stored.** Deliberately left out to fit the time
+  limit.
+
 ### Event processing
 Each event goes through these checks in order:
 

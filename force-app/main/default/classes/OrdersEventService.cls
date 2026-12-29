@@ -99,5 +99,11 @@ public without sharing class OrdersEventService {
             logs[i].Order__c = orders.get(logOrderIds[i]).Id;
         }
         Database.insert(logs, AccessLevel.SYSTEM_MODE);
+
+        if (!changed.isEmpty()) {
+    System.enqueueJob(
+        new OrdersSyncJob(new List<String>(changed.keySet()), 1)
+    );
+}
     }
 }
