@@ -81,12 +81,25 @@ Endpoint: `https://<your-site-domain>/services/apexrest/orders/events`
 ## Simulating events
 1. Import the collection from the `postman/` folder into Postman.
 2. Set the `baseUrl` collection variable to your Site URL.
-3. Send `1 - valid event (200)` : expected response is `200`.
-4. Send `2 - invalid signature (401)` : expected response is `401`.
-5. Send `3 - empty body (400)`: expected response is `400`.
+3. Run the folders below in order, one request at a time.
 
-Signed requests calculate `Orders-Signature` in a pre-request script,
-using the fixture secret from the spec.
+Every request is signed by a pre-request script, using the fixture secret
+from the spec.
+
+### Sample Sequence
+In Postman: Order A is `ord_77d1e9` and order B is `ord_52ab10`.
+The five events from the spec. Each returns `200`. Afterwards,
+`ord_77d1e9` is `sent`, `ord_52ab10` is `cleared`, and the redelivered
+`evt_001` has been processed only once.
+
+### Test Cases
+| Request | What it checks | Expected |
+|---|---|---|
+| `1 - valid event (200)` | A signed event is accepted. After the sample sequence it is a duplicate, so nothing changes. | `200` |
+| `2 - invalid signature (401)` | A wrong signature is rejected. | `401` |
+| `3 - empty body (400)` | A signed but invalid body is rejected. | `400` |
+| `4 - late event (200)` | An earlier status can't move a `sent` order backward. Logged as `Ignored`. | `200` |
+
 
 ### Resetting test data
 Processed events are skipped if sent again. To replay the sequence from
