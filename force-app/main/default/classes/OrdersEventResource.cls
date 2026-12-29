@@ -13,6 +13,8 @@ global with sharing class OrdersEventResource {
         try {
             OrdersEventPayload payload =
                 OrdersEventPayload.parse(req.requestBody.toString());
+            OrdersEventService.process(new List<OrdersEventPayload>{ payload }
+);
             RestContext.response.statusCode = 200;
         } catch (OrdersEventPayload.InvalidEventException e) {
             RestContext.response.statusCode = 400;
