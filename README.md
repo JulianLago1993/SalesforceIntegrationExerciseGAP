@@ -58,6 +58,10 @@ Unexpected failures return 500, so Orders retries the event.
 Create an `Orders Config` custom metadata record named `Default`, and
 set `Shared Secret` to the value from the spec.
 
+The deploy includes the `Account Layout`, with the custom Orders related
+list. It replaces that layout in the target org. If your Account page uses
+a different layout, add the related list to it manually.
+
 ### Deploy
 ```bash
 sf project deploy start --source-dir force-app
@@ -70,14 +74,40 @@ sf org assign permset --name Orders_CX_User --name Orders_Admin
 - `Orders_CX_User`: read-only access to accounts and orders.
 - `Orders_Admin`: access to the event log for troubleshooting.
 
-### Post-deploy: public Site
+### Post-deploy configuration
+
+#### 1. Shared secret
+In Setup, open **Custom Metadata Types → Orders Config → Manage
+Records**. Create a record named `Default` and set **Shared Secret** to
+the value from the spec.
+
+#### 2. Mock Orders API (needed for callouts)
+Import the `Orders API Mock` collection from `postman/`, create a public
+mock server from it and copy its URL.
+
+#### 3. Credentials
+1. Create an **External Credential** `Orders_API` with the **Custom**
+   protocol.
+2. Add a principal named `Orders`.
+3. Add a custom header `Authorization` with value `Bearer mock-token`.
+4. Create a **Named Credential** `Orders_API` with URL
+   `<your-mock-url>/v1`, linked to that External Credential. Leave
+   **Generate Authorization Header** unchecked.
+
+#### 4. Public Site
 1. In Setup, open **Sites** and register your Site domain if asked.
 2. Create a Site labeled `Orders Webhook` and activate it.
 3. In **Public Access Settings → Apex Class Access**, add
    `OrdersEventsResource`.
 
-Endpoint: `https://<your-site-domain>/services/apexrest/orders/events`
+#### 5. Guest user callout access
+1. Create a permission set `Orders Guest Callout` with no license.
+2. Under **External Credential Principal Access**, enable
+   `Orders_API - Orders`.
+3. Under **Object Settings → User External Credentials**, enable **Read**.
+4. Assign it to the Site guest user.
 
+Endpoint: `https://<your-site-domain>/services/apexrest/orders/events`
 ## Simulating events
 1. Import the collection from the `postman/` folder into Postman.
 2. Set the `baseUrl` collection variable to your Site URL.
